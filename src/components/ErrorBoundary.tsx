@@ -1,22 +1,23 @@
 import * as React from "react";
 
 type Props = {
-  fallback: React.ReactNode;
+  fallback: (error: Error) => React.ReactNode;
   children: React.ReactNode;
 };
 
 type State = {
   hasError: boolean;
+  error: Error | null;
 };
 
 class ErrorBoundary extends React.Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { hasError: false, error: null };
   }
 
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo): void {
@@ -24,8 +25,8 @@ class ErrorBoundary extends React.Component<Props, State> {
   }
 
   render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
+    if (this.state.hasError && this.state.error) {
+      return this.props.fallback(this.state.error);
     } else {
       return this.props.children;
     }

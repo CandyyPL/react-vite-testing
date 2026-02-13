@@ -1,4 +1,4 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getData } from "../api/api";
 
 export type User = {
@@ -6,15 +6,11 @@ export type User = {
   email: string;
 };
 
-const useFetchUser = (id: number) => {
-  const { data, error } = useSuspenseQuery<User[]>({
+export const useFetchUser = (id: number) => {
+  const { data, isPending, error } = useQuery<User>({
     queryKey: ["dogs"],
-    queryFn: getData,
+    queryFn: () => getData(id),
   });
 
-  const userData = data[id];
-
-  return { userData, error };
+  return { data, isPending, error };
 };
-
-export default useFetchUser;

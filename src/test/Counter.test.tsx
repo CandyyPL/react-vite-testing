@@ -1,30 +1,25 @@
 import { describe, expect, test } from "vitest";
-import Counter from "../components/Counter";
 import { render, screen } from "@testing-library/react";
+import Counter from "../components/Counter";
 import userEvent from "@testing-library/user-event";
-import "@testing-library/jest-dom/vitest";
 
-describe("Counter tests", () => {
+describe("Counter", () => {
   test("properly displays initial value", () => {
     const initialValue = 0;
-    const { unmount } = render(<Counter initialValue={initialValue} />);
+    render(<Counter initialValue={initialValue} />);
 
-    const counterText = screen.getByText(`The counter is ${initialValue}`);
-    expect(counterText).toBeInTheDocument();
-
-    unmount();
+    const counterText = screen.getByTestId("counter-value");
+    expect(counterText).toHaveTextContent(`The counter is ${initialValue}`);
   });
 
   test("properly increases counter", async () => {
     const initialValue = 0;
-    const { unmount } = render(<Counter initialValue={initialValue} />);
+    render(<Counter initialValue={initialValue} />);
 
-    const button = screen.getByText("Increase!");
+    const button = screen.getByTestId("counter-button");
     await userEvent.click(button);
 
-    const counterText = screen.getByText(`The counter is ${initialValue + 1}`);
-    expect(counterText).toBeInTheDocument();
-
-    unmount();
+    const counterText = screen.getByTestId("counter-value");
+    expect(counterText).toHaveTextContent(`The counter is ${initialValue + 1}`);
   });
 });
